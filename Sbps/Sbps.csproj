@@ -19,4 +19,11 @@
     <Folder Include="Sbps.Application\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Exclude nested project folders so this root project doesn't compile their sources -->
+    <Compile Remove="Sbps.Domain\**\*.cs" />
+    <Compile Remove="Sbps.Application\**\*.cs" />
+    <Compile Remove="Sbps.Infrastructure\**\*.cs" />
+    <Compile Remove="Sbps.Presentation\**\*.cs" />
+  </ItemGroup>
 </Project>
