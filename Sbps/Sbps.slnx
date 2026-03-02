@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sbps.Application/Sbps.Application.csproj" />
+    <Project Path="src/Sbps.Domain/Sbps.Domain.csproj" />
+    <Project Path="src/Sbps.Infrastructure/Sbps.Infrastructure.csproj" />
+    <Project Path="src/Sbps.Presentation/Sbps.Presentation.csproj" />
+  </Folder>
+</Solution>
