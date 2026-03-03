@@ -9,6 +9,6 @@ public static class PersistenceDependencyInjection
     public static void AddPersistence(this IServiceCollection services)
     {
         services.AddDbContext<PostgresDbContext>(options =>
-            options.UseNpgsql("host=localhost;port=5432;dbname=shop_db;user=postgres;password=post123;"));
+            options.UseNpgsql("Host=localhost;Port=5432;Database=shop_db;Username=postgres;Password=post123;"));
     }
 }

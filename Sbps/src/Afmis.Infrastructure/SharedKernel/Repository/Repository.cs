@@ -11,6 +11,11 @@ public class PostgresRepository<TEntity, TKey> : IRepository<TEntity, TKey>
 {
     private readonly PostgresDbContext _dbContext;
     private readonly DbSet<TEntity> _dbSet;
+
+    // expose protected properties so derived repositories can query easily
+    protected PostgresDbContext DbContext => _dbContext;
+    protected DbSet<TEntity> DbSet => _dbSet;
+
     public PostgresRepository(PostgresDbContext context)
     {
         _dbContext = context;
@@ -18,42 +23,22 @@ public class PostgresRepository<TEntity, TKey> : IRepository<TEntity, TKey>
     }
     public bool Delete(TEntity entity)
     {
-        try 
-        {
-            _dbSet.Remove(entity);
-            _dbContext.SaveChanges();
-        }
-        catch
-        {
-            return false;
-        }
+        _dbSet.Remove(entity);
+        _dbContext.SaveChanges();
         return true;
     }
 
     public TEntity GetById(TKey id)
     {
-        try 
-        {
-            return _dbSet.Find(id);
-        }
-        catch
-        {
-            return null;
-        }
+        return _dbSet.Find(id);
     }
 
     public TEntity Insert(TEntity entity)
     {
-        try 
-        {
-            _dbSet.Add(entity);
-            _dbContext.SaveChanges();
-            return entity;
-        }
-        catch
-        {
-            return null;
-        }
+        // don't swallow exceptions; let the caller decide how to handle failures
+        _dbSet.Add(entity);
+        _dbContext.SaveChanges();
+        return entity;
     }
 
     public TEntity Update(TKey id, TEntity entity)

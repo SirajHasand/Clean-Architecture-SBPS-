@@ -24,6 +24,12 @@ namespace Afmis.Application.customer.handlers
                     Email = request.Email,
                 };
                 var createdCustomer = _customerRepository.Insert(customer);
+                if (createdCustomer == null)
+                {
+                    // repository should throw on failure; this is a fallback
+                    throw new Exception("Repository returned null when inserting customer.");
+                }
+
                 var responseDto = new ResponseDto<Customer>
                 {
                    Id = createdCustomer.Id.ToString(),
