@@ -32,26 +32,26 @@ namespace Persistence.SQLServer.Migrations
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Name = table.Column<string>(type: "text", nullable: false),
+                    Address = table.Column<string>(type: "text", nullable: false),
                     PhoneNumber = table.Column<string>(type: "text", nullable: false),
                     IsDeleted = table.Column<bool>(type: "boolean", nullable: false),
-                    customerId = table.Column<int>(type: "integer", nullable: false)
+                    CustomerId = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_CustomerDetails", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_CustomerDetails_Customers_customerId",
-                        column: x => x.customerId,
+                        name: "FK_CustomerDetails_Customers_CustomerId",
+                        column: x => x.CustomerId,
                         principalTable: "Customers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_CustomerDetails_customerId",
+                name: "IX_CustomerDetails_CustomerId",
                 table: "CustomerDetails",
-                column: "customerId");
+                column: "CustomerId");
         }
 
         /// <inheritdoc />

@@ -15,5 +15,6 @@ public static class SharedKernelDependencyInjection
 
         // concrete repositories with additional functionality
         services.AddScoped<ICustomerRepository, CustomerRepository>();
+        services.AddScoped<ICustomerDetailsRepository, CustomerDetailsRepository>();
     }
 }

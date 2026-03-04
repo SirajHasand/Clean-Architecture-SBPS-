@@ -59,7 +59,7 @@ namespace Persistence.SQLServer.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("Address")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -67,25 +67,25 @@ namespace Persistence.SQLServer.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("customerId")
+                    b.Property<int>("CustomerId")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("customerId");
+                    b.HasIndex("CustomerId");
 
                     b.ToTable("CustomerDetails");
                 });
 
             modelBuilder.Entity("Afmis.Domain.Entities.CustomerDetails", b =>
                 {
-                    b.HasOne("Afmis.Domain.Entities.Customer", "customer")
+                    b.HasOne("Afmis.Domain.Entities.Customer", "Customer")
                         .WithMany()
-                        .HasForeignKey("customerId")
+                        .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("customer");
+                    b.Navigation("Customer");
                 });
 #pragma warning restore 612, 618
         }

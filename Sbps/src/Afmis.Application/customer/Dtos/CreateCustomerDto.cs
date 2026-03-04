@@ -1,4 +1,4 @@
-namespace afmis.Application.customer.Dtos
+namespace Afmis.Application.customer.Dtos
 {
     public class CreateCustomerDto
     {
