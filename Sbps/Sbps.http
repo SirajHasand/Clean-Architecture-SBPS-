@@ -1,6 +1,0 @@
-@Sbps_HostAddress = http://localhost:5160
-
-GET {{Sbps_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

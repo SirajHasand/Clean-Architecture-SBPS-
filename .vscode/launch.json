@@ -1,0 +1,20 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "C#: API Debug",
+            "type": "dotnet",
+            "request": "launch",
+            // using projectPath lets the debugger handle build/run, but with net10.0 the adapter
+            // sometimes reports "no launchable target".  Provide explicit program/cwd as a fallback.
+            "projectPath": "${workspaceFolder}/Sbps/src/Afmis.Presentation/API/API.csproj",
+            "program": "${workspaceFolder}/Sbps/src/Afmis.Presentation/API/bin/Debug/net10.0/API.dll",
+            "cwd": "${workspaceFolder}/Sbps/src/Afmis.Presentation/API",
+            "console": "internalConsole"
+        }
+
+    ]
+}
